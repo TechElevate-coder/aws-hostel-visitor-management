@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hostel Visitor Management</title>
+  <link rel="stylesheet" href="{{ asset('style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Hostel Visitor Management</h1>
+    <small>Served by instance: {{ instance_id }}</small>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Sign in a visitor</h2>
+      <form method="post" action="{{ url_for('sign_in') }}">
+        <label>Visitor name <input name="name" required></label>
+        <label>Phone <input name="phone"></label>
+        <label>Resident visited <input name="resident_visited" required></label>
+        <label>Room <input name="room"></label>
+        <label>Purpose <input name="purpose"></label>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Currently inside ({{ inside|length }})</h2>
+      <table>
+        <tr><th>Name</th><th>Visiting</th><th>Room</th><th>Time in (UTC)</th><th></th></tr>
+        {% for v in inside %}
+        <tr>
+          <td>{{ v['name'] }}</td><td>{{ v['resident_visited'] }}</td>
+          <td>{{ v['room'] }}</td><td>{{ v['time_in'] }}</td>
+          <td>
+            <form method="post" action="{{ url_for('sign_out', visitor_id=v['id']) }}">
+              <button type="submit">Sign out</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No visitors inside.</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Recent departures</h2>
+      <table>
+        <tr><th>Name</th><th>Visiting</th><th>In</th><th>Out</th></tr>
+        {% for v in recent %}
+        <tr><td>{{ v['name'] }}</td><td>{{ v['resident_visited'] }}</td>
+            <td>{{ v['time_in'] }}</td><td>{{ v['time_out'] }}</td></tr>
+        {% else %}
+        <tr><td colspan="4">No departures yet.</td></tr>
+        {% endfor %}
+      </table>
+    </section>
+  </main>
+</body>
+</html>

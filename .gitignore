@@ -1,0 +1,17 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.db
+*.sqlite3
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.aws/
+credentials
+config
+*.pem
+*.key
+terraform.tfstate
+terraform.tfstate.*
