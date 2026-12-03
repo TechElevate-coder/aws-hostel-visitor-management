@@ -1,0 +1,6 @@
+﻿PASS  Application reachable via ALB (/health returned 200)
+PASS  Load balancing across instances (2 distinct instance IDs seen)
+HTTP/1.1 200 OK
+PASS  Static asset served through CloudFront
+
+Passed: 3  Failed: 0
