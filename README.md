@@ -51,7 +51,14 @@ Follow the step-by-step [deployment guide](docs/deployment-guide.md). It covers 
 ./tests/smoke-test.sh <alb-dns-name> <cloudfront-domain>
 ```
 
-Add your screenshots (ALB target group showing healthy targets, ASG instances in two AZs, CloudFront distribution, smoke-test output) to `docs/evidence/`.
+
+## Deployment evidence
+
+This project was deployed on AWS and tested. The [docs/evidence](docs/evidence) folder contains:
+
+- Smoke test output: 3 of 3 checks passed (ALB reachable, load balancing across 2 instances, CloudFront delivery)
+- Target group health and instances running in two Availability Zones
+- Console screenshots of the application, Auto Scaling group, CloudFront, load balancer and IAM role
 
 ## Known limitations and next steps
 
